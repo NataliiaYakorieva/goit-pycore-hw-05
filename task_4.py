@@ -1,10 +1,14 @@
-def input_error(func):
-    def inner(cmd, *args, **kwargs):
+from typing import Callable, Any, Dict, Tuple, List, Optional
+
+
+def input_error(func: Callable) -> Callable:
+    def inner(cmd: str, *args: Any, **kwargs: Any) -> Optional[str]:
         invalid_arguments_messages = {
             "add": "Invalid arguments. Usage: add <name> <phone>",
             "change": "Invalid arguments. Usage: change <name> <phone>",
-            "phone": "Invalid arguments. Usage: phone <number>",
-            "all": "Invalid arguments. Usage: all"}
+            "phone": "Invalid arguments. Usage: phone <name>",
+            "all": "Invalid arguments. Usage: all"
+        }
 
         try:
             return func(*args, **kwargs)
@@ -16,14 +20,17 @@ def input_error(func):
     return inner
 
 
-def parse_input(user_input):
-    cmd, *args = user_input.split()
-    cmd = cmd.strip().lower()
-    return cmd, *args
+def parse_input(user_input: str) -> Tuple[str, ...] | None:
+    try:
+        cmd, *args = user_input.split()
+        cmd = cmd.strip().lower()
+        return cmd, *args
+    except ValueError:
+        return None
 
 
 @input_error
-def add_contact(args, contacts):
+def add_contact(args: List[str], contacts: Dict[str, str]) -> str:
     name, phone = args
 
     if name in contacts:
@@ -34,7 +41,7 @@ def add_contact(args, contacts):
 
 
 @input_error
-def change_contact(args, contacts):
+def change_contact(args: List[str], contacts: Dict[str, str]) -> str:
     name, phone = args
 
     if name in contacts:
@@ -45,14 +52,14 @@ def change_contact(args, contacts):
 
 
 @input_error
-def display_phone(args, contacts):
+def display_phone(args: List[str], contacts: Dict[str, str]) -> str:
     name = args[0]
     current_contact = contacts.get(name)
     return current_contact or "Contact not found"
 
 
 @input_error
-def display_all_contacts(contacts):
+def display_all_contacts(contacts: Dict[str, str]) -> str:
     result = ""
 
     if len(contacts) == 0:
@@ -63,8 +70,8 @@ def display_all_contacts(contacts):
         return result.rstrip("\n")
 
 
-def main():
-    """""
+def main() -> None:
+    """
     Assistant Bot
 
     This bot helps manage a simple contact list via command-line interaction.
@@ -80,12 +87,17 @@ def main():
     - exit / close: Exits the bot.
     """
 
-    contacts = {}
+    contacts: Dict[str, str] = {}
     print("Welcome to the assistant bot!")
 
     while True:
         user_input = input("Enter a command: ")
-        command, *args = parse_input(user_input)
+        parsed = parse_input(user_input)
+        if not parsed:
+            print("Invalid command.")
+            continue
+
+        command, *args = parsed
 
         match command:
             case "exit" | "close":

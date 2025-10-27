@@ -36,7 +36,7 @@ class TestContactBotMain(unittest.TestCase):
         ]
         output = self.run_main_with_inputs(inputs)
         self.assertIn(
-            "Invalid arguments. Correct usage: add <name> <phone>",
+            "Invalid arguments. Usage: add <name> <phone>",
             output)
 
     def test_change_and_phone(self):
@@ -81,6 +81,12 @@ class TestContactBotMain(unittest.TestCase):
         ]
         output = self.run_main_with_inputs(inputs)
         self.assertIn("How can I help you?", output)
+        self.assertIn("Good bye!", output)
+
+    def test_empty_string_and_exit(self):
+        inputs = ["", "exit"]
+        output = self.run_main_with_inputs(inputs)
+        self.assertIn("Invalid command.", output)
         self.assertIn("Good bye!", output)
 
 
