@@ -33,7 +33,7 @@ def generator_numbers(text: str) -> Generator[str, None, None]:
         str: A found valid number in the text.
     """
 
-    numbers = re.findall(r'(?<=\s)\d+(?:\.\d+)?(?=\s)', text)
+    numbers = re.findall(r"(?<= )\d+(?:\.\d+)?(?= )", text)
     for number in numbers:
         yield number
 

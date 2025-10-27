@@ -44,6 +44,11 @@ class TestSumProfitAndGeneratorNumbers(unittest.TestCase):
         total = sum_profit(text, generator_numbers)
         self.assertAlmostEqual(total, 0, places=2)
 
+    def test_generator_numbers_spaces_only(self):
+        text = "profit: 3.14\n0.99 and 100 also "
+        result = list(generator_numbers(text))
+        self.assertEqual(result, ['100'])
+
 
 if __name__ == "__main__":
     unittest.main()
