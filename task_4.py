@@ -1,11 +1,10 @@
 def input_error(func):
     def inner(cmd, *args, **kwargs):
         invalid_arguments_messages = {
-            "add": "Invalid arguments. Correct usage: add <name> <phone>",
-            "change": "Invalid arguments. Correct usage: change <name> <phone>",
-            "phone": "Invalid arguments. Correct usage: phone <number>",
-            "all": "Invalid arguments. Correct usage: all"
-        }
+            "add": "Invalid arguments. Usage: add <name> <phone>",
+            "change": "Invalid arguments. Usage: change <name> <phone>",
+            "phone": "Invalid arguments. Usage: phone <number>",
+            "all": "Invalid arguments. Usage: all"}
 
         try:
             return func(*args, **kwargs)
@@ -16,10 +15,12 @@ def input_error(func):
 
     return inner
 
+
 def parse_input(user_input):
     cmd, *args = user_input.split()
     cmd = cmd.strip().lower()
     return cmd, *args
+
 
 @input_error
 def add_contact(args, contacts):
@@ -31,6 +32,7 @@ def add_contact(args, contacts):
         contacts[name] = phone
         return "Contact added."
 
+
 @input_error
 def change_contact(args, contacts):
     name, phone = args
@@ -41,11 +43,13 @@ def change_contact(args, contacts):
     else:
         return "Contact not found"
 
+
 @input_error
 def display_phone(args, contacts):
     name = args[0]
     current_contact = contacts.get(name)
     return current_contact or "Contact not found"
+
 
 @input_error
 def display_all_contacts(contacts):
@@ -58,6 +62,7 @@ def display_all_contacts(contacts):
             result += f"{name}: {phone} \n"
         return result.rstrip("\n")
 
+
 def main():
     """""
     Assistant Bot
@@ -67,7 +72,8 @@ def main():
 
     Available commands and their functions:
     - hello: Greets the user.
-    - add <name> <phone>: Adds a new contact with the specified name and phone number.
+    - add <name> <phone>: Adds a new contact with the specified name and
+        phone number.
     - change <name> <phone>: Changes the phone number for an existing contact.
     - phone <name>: Displays the phone number for the specified contact.
     - all: Shows all contacts in the list.
@@ -94,9 +100,10 @@ def main():
             case "phone":
                 print(display_phone(command, args, contacts))
             case "all":
-               print(display_all_contacts(command, contacts))
+                print(display_all_contacts(command, contacts))
             case _:
                 print("Invalid command.")
+
 
 if __name__ == "__main__":
     main()

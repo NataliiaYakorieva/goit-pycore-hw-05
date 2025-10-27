@@ -3,8 +3,8 @@ from typing import Callable
 
 def caching_fibonacci() -> Callable[[int], int]:
     """
-    Returns a Fibonacci function that uses memoization (caching) to efficiently compute
-    Fibonacci numbers.
+    Returns a Fibonacci function that uses memoization (caching)
+    to efficiently compute Fibonacci numbers.
 
     Usage:
         fib = caching_fibonacci()
@@ -21,10 +21,12 @@ def caching_fibonacci() -> Callable[[int], int]:
         elif input_number in cache:
             return cache[input_number]
         else:
-            cache[input_number] = fibonacci(input_number - 1) + fibonacci(input_number - 2)
+            cache[input_number] = fibonacci(
+                input_number - 1) + fibonacci(input_number - 2)
             return cache[input_number]
 
     return fibonacci
+
 
 # Example usage
 fib = caching_fibonacci()

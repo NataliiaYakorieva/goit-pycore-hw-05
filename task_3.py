@@ -16,6 +16,7 @@ def parse_log_line(line: str) -> dict | None:
         "description": description
     }
 
+
 def load_logs(file_path: str) -> list:
     logs = []
     try:
@@ -30,8 +31,10 @@ def load_logs(file_path: str) -> list:
         print(f"Error reading file: {e}")
     return logs
 
+
 def filter_logs_by_level(logs: list, level: str) -> list:
     return list(filter(lambda log: log.get("level") == level.upper(), logs))
+
 
 def count_logs_by_level(logs: list) -> dict:
     result = {}
@@ -41,6 +44,7 @@ def count_logs_by_level(logs: list) -> dict:
         if level:
             result[level] = result.get(level, 0) + 1
     return result
+
 
 def display_log_counts(counts: dict):
     # Print header
@@ -53,6 +57,7 @@ def display_log_counts(counts: dict):
         count = counts.get(level, 0)
         print(f"{level:<18} | {count:<8}")
 
+
 def display_log_details(logs: list, log_level: str):
     print(f"\nLog details for level '{log_level}':")
     if not logs:
@@ -60,10 +65,14 @@ def display_log_details(logs: list, log_level: str):
     for log in logs:
         print(f"{log['date']} {log['time']} - {log['description']}")
 
+
 def main():
     """
-    Reads a log file and displays statistics for each log level (INFO, DEBUG, ERROR, WARNING).
-    Optionally, if a log level is provided as a second argument, displays all log entries for that level.
+    Reads a log file and displays statistics for each log level:
+    INFO, DEBUG, ERROR, WARNING.
+
+    Optionally, if a log level is provided as a second argument,
+    displays all log entries for that level.
 
     Usage: python main.py <logfile> [loglevel - optional]
     """
@@ -86,6 +95,7 @@ def main():
     if log_level:
         filtered_logs = filter_logs_by_level(logs, log_level)
         display_log_details(filtered_logs, log_level)
+
 
 if __name__ == "__main__":
     main()

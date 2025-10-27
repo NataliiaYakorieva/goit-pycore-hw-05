@@ -22,7 +22,8 @@ class TestMainIntegration(unittest.TestCase):
             "2024-01-22 12:45:05 DEBUG Checking system health.",
             "2024-01-22 13:30:30 INFO Scheduled maintenance."
         ]
-        self.temp_file = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        self.temp_file = tempfile.NamedTemporaryFile(
+            delete=False, mode='w', encoding='utf-8')
         self.temp_file.write('\n'.join(self.log_lines))
         self.temp_file.close()
         self.file_path = self.temp_file.name
@@ -36,7 +37,9 @@ class TestMainIntegration(unittest.TestCase):
             with patch('sys.stdout', new_callable=StringIO) as captured_output:
                 main()
                 output = captured_output.getvalue()
-        self.assertIn("Usage: python main.py <logfile> [loglevel - optional]", output)
+        self.assertIn(
+            "Usage: python main.py <logfile> [loglevel - optional]",
+            output)
 
     def test_main_valid_file(self):
         test_argv = ['main.py', self.file_path]
@@ -61,7 +64,9 @@ class TestMainIntegration(unittest.TestCase):
                 main()
                 output = captured_output.getvalue()
         self.assertIn("Log details for level 'ERROR':", output)
-        self.assertIn("2024-01-22 09:00:45 - Database connection failed.", output)
+        self.assertIn(
+            "2024-01-22 09:00:45 - Database connection failed.",
+            output)
         self.assertIn("2024-01-22 11:30:15 - Backup process failed.", output)
 
     def test_main_file_not_found(self):
@@ -74,7 +79,8 @@ class TestMainIntegration(unittest.TestCase):
         self.assertIn("No valid log entries found.", output)
 
     def test_main_empty_file(self):
-        empty_file = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        empty_file = tempfile.NamedTemporaryFile(
+            delete=False, mode='w', encoding='utf-8')
         empty_file.close()
         test_argv = ['main.py', empty_file.name]
         with patch.object(sys, 'argv', test_argv):
@@ -83,6 +89,7 @@ class TestMainIntegration(unittest.TestCase):
                 output = captured_output.getvalue()
         os.remove(empty_file.name)
         self.assertIn("No valid log entries found.", output)
+
 
 if __name__ == "__main__":
     unittest.main()

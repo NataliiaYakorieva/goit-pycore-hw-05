@@ -9,7 +9,7 @@ class TestContactBotMain(unittest.TestCase):
         # Patch input() to return values from the inputs list
         # Patch print() to capture output
         with patch('builtins.input', side_effect=inputs), \
-             patch('sys.stdout', new_callable=io.StringIO) as mock_stdout:
+                patch('sys.stdout', new_callable=io.StringIO) as mock_stdout:
             try:
                 main()
             except SystemExit:
@@ -35,7 +35,9 @@ class TestContactBotMain(unittest.TestCase):
             "exit"
         ]
         output = self.run_main_with_inputs(inputs)
-        self.assertIn("Invalid arguments. Correct usage: add <name> <phone>", output)
+        self.assertIn(
+            "Invalid arguments. Correct usage: add <name> <phone>",
+            output)
 
     def test_change_and_phone(self):
         inputs = [
@@ -80,6 +82,7 @@ class TestContactBotMain(unittest.TestCase):
         output = self.run_main_with_inputs(inputs)
         self.assertIn("How can I help you?", output)
         self.assertIn("Good bye!", output)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,5 +37,6 @@ class TestCachingFibonacci(unittest.TestCase):
             self.assertEqual(self.fib(0), 0)
             self.assertEqual(self.fib(1), 1)
 
+
 if __name__ == "__main__":
     unittest.main()
